@@ -6,6 +6,7 @@
 // ongoing account: clients, jobs, book-a-site, recurring, COI, STR hosts,
 // property-manager portfolios, published checklists, and comms.
 
+import { PAGE_DETAIL, PAGE_WIDE } from "@/components/admin/page-layout";
 import { AdminPageTitle } from "@/components/admin/AdminPageTitle";
 import { SectionTabs } from "@/components/ui/section-tabs";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
@@ -58,7 +59,7 @@ export default function CommercialHub() {
   };
 
   return (
-    <div className="max-w-[1240px] mx-auto px-1 sm:px-4 py-2 space-y-4">
+    <div className={PAGE_WIDE}>
       <div>
         <AdminPageTitle id="accounts" />
         <p className="mt-1 text-sm text-muted-foreground">

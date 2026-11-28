@@ -7,6 +7,7 @@
 // jobs show up before they finish). Contribution = job profit − ads − paid
 // expenses. The sheet is a one-way mirror of the same numbers.
 
+import { PAGE_DETAIL, PAGE_WIDE } from "@/components/admin/page-layout";
 import { AdminPageTitle } from "@/components/admin/AdminPageTitle";
 import {
   RiExternalLinkLine,
@@ -143,7 +144,7 @@ export default function AdminPnl() {
   };
 
   return (
-    <div className="space-y-6">
+    <div className={PAGE_WIDE}>
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <p className="text-[11px] uppercase tracking-[0.12em] font-bold text-[#6838ef]">Reporting</p>

@@ -1,5 +1,6 @@
 "use client";
 
+import { PAGE_DETAIL, PAGE_WIDE } from "@/components/admin/page-layout";
 import { AdminPageTitle } from "@/components/admin/AdminPageTitle";
 import { SectionTabs } from "@/components/ui/section-tabs";
 import { useCallback, useEffect, useState } from "react";
@@ -104,7 +105,7 @@ export default function ProposalsHub() {
   const catalogTabs = tab === "new" || tab === "queue" || tab === "checklists" || tab === "settings";
 
   return (
-    <div className="max-w-[1240px] mx-auto px-1 sm:px-4 py-2 space-y-4">
+    <div className={PAGE_WIDE}>
       <div className="flex items-start justify-between gap-3">
         <div>
           <p className="mb-1 text-[10px] font-semibold uppercase tracking-[0.08em] text-slate-400">STR · Office · Commercial · Property Manager</p>

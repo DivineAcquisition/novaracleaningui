@@ -24,6 +24,7 @@
 // quotes keep pointing at the version that priced them, so any past price is
 // reconstructable exactly.
 
+import { PAGE_DETAIL, PAGE_WIDE } from "@/components/admin/page-layout";
 import { AdminPageTitle } from "@/components/admin/AdminPageTitle";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { format } from "date-fns";
@@ -289,7 +290,7 @@ export default function DynamicPricing() {
   }
 
   return (
-    <div className="space-y-5">
+    <div className={PAGE_WIDE}>
       <SEO title="Dynamic Pricing — Admin" description="Zones, demand-reactive pricing, guardrails." noindex />
 
       <div className="flex flex-wrap items-center justify-between gap-3">

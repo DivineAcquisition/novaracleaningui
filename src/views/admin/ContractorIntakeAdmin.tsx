@@ -1,5 +1,6 @@
 "use client";
 
+import { PAGE_DETAIL, PAGE_WIDE } from "@/components/admin/page-layout";
 import { AdminPageTitle } from "@/components/admin/AdminPageTitle";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
@@ -44,7 +45,7 @@ export default function ContractorIntakeAdmin() {
   const questions = ((data?.roleCatalog as { questions?: Array<{ id: string; prompt: string; why: string; helper: string; reviewerGuide: string; status: string }> } | undefined)?.questions) || [];
 
   return (
-    <div className="mx-auto max-w-5xl space-y-8 p-4 md:p-6">
+    <div className={PAGE_DETAIL}>
       <header>
         <AdminPageTitle id="hiring" />
         <p className="mt-1 text-sm text-slate-600">Thresholds and pay rates are settings. Applicants do not see the draft label.</p>

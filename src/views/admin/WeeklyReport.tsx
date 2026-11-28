@@ -4,6 +4,7 @@
 // weekly-report-generate edge function (cron + on demand). This page lists
 // history, opens the PDF, and lets admin change the Monday-morning window.
 
+import { PAGE_DETAIL, PAGE_WIDE } from "@/components/admin/page-layout";
 import { AdminPageTitle } from "@/components/admin/AdminPageTitle";
 import {
   RiExternalLinkLine,
@@ -169,7 +170,7 @@ export default function WeeklyReport() {
   };
 
   return (
-    <div className="max-w-5xl mx-auto space-y-5">
+    <div className={PAGE_DETAIL}>
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <p className="text-[11px] uppercase tracking-[0.12em] font-bold text-[#6838ef]">Reporting</p>

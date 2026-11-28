@@ -7,6 +7,7 @@
 // the va_admin_portal_access migration). Only admins can manage the team
 // — the admin-create-team-user edge function enforces this server-side.
 
+import { PAGE_DETAIL, PAGE_WIDE } from "@/components/admin/page-layout";
 import { AdminPageTitle } from "@/components/admin/AdminPageTitle";
 import { useEffect, useState } from "react";
 import {
@@ -177,7 +178,7 @@ export default function AdminTeam() {
   }
 
   return (
-    <div className="space-y-5">
+    <div className={PAGE_WIDE}>
       <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
         <div>
           <AdminPageTitle id="team" />

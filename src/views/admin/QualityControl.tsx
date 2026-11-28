@@ -14,6 +14,7 @@
 // Dashboard: open issues by severity, issues by cleaner, issue rate, and
 // documentation compliance (undocumented completed jobs surfaced loudly).
 
+import { PAGE_DETAIL, PAGE_WIDE } from "@/components/admin/page-layout";
 import { AdminPageTitle } from "@/components/admin/AdminPageTitle";
 import { SectionTabs } from "@/components/ui/section-tabs";
 import { useCallback, useEffect, useMemo, useState } from "react";
@@ -351,7 +352,7 @@ export default function QualityControl() {
   }, [issues]);
 
   return (
-    <div className="p-4 lg:p-6 space-y-5 max-w-[1400px] mx-auto">
+    <div className={PAGE_WIDE}>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <AdminPageTitle id="qc" />

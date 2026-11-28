@@ -14,6 +14,7 @@
 // - All actions hit the existing cleaner-admin-action edge fn.
 // - Zero hardcoded data. Realtime row updates via Supabase channel.
 
+import { PAGE_DETAIL, PAGE_WIDE } from "@/components/admin/page-layout";
 import { AdminPageTitle } from "@/components/admin/AdminPageTitle";
 import { SectionTabs } from "@/components/ui/section-tabs";
 import { useEffect, useMemo, useState } from "react";
@@ -490,7 +491,7 @@ export default function AdminCleaners() {
   };
 
   return (
-    <div className="space-y-5">
+    <div className={PAGE_WIDE}>
       <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
         <div>
           {/* The sidebar's label: Applicants is where "Hiring & Onboarding" takes VAs. */}

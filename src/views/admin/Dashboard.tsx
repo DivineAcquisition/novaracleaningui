@@ -10,6 +10,7 @@
 // evening Eastern, and on days with no jobs the 30-day chart now falls back
 // to actual bookings so it is not a strip of empty bars.
 
+import { PAGE_DETAIL, PAGE_WIDE } from "@/components/admin/page-layout";
 import { AdminPageTitle } from "@/components/admin/AdminPageTitle";
 import { useEffect, useState } from "react";
 import { buildTodayExceptions, exceptionWindow, type ExceptionJob, type TodayException } from "@/lib/today-exceptions";
@@ -313,7 +314,7 @@ export default function AdminDashboard() {
   };
 
   return (
-    <div className="space-y-6">
+    <div className={PAGE_WIDE}>
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[#5126c7]">{todayLabel()}</p>

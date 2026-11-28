@@ -21,6 +21,7 @@
 //   * sticky right rail with the live quote in a brand-gradient card,
 //     premium CTA, and an inline "still needed" requirements list.
 
+import { PAGE_DETAIL, PAGE_WIDE } from "@/components/admin/page-layout";
 import { AdminPageTitle } from "@/components/admin/AdminPageTitle";
 import {
   RiArrowRightLine,
@@ -1964,11 +1965,11 @@ export default function VaBooking() {
 
   // ─── Form ───────────────────────────────────────────────────────────
   return (
-    <div className="max-w-[1240px] mx-auto">
+    <div className={PAGE_WIDE}>
       <SEO title="New Booking · Novara" noindex />
 
       {/* Page header — SaaS eyebrow + title + actions */}
-      <header className="mb-7">
+      <header>
         <div className="flex items-center gap-2 mb-1.5">
           <span className="text-[10px] font-bold tracking-[0.12em] uppercase text-violet-700/80 bg-violet-50 border border-violet-200/70 rounded-full px-2 py-0.5">
             Workspace · Internal
@@ -2015,7 +2016,7 @@ export default function VaBooking() {
 
       {/* Booking type — one-time vs recurring. Both flows reuse every section
           below; only the submit path and a few controls differ. */}
-      <div className="mb-6">
+      <div>
         <div className="inline-flex w-full sm:w-auto rounded-2xl border border-slate-200 bg-slate-50 p-1 shadow-[0_1px_2px_0_rgba(15,23,42,0.04)]">
           {[
             { id: "one-time" as BookingType, label: "One-time clean", icon: RiSparklingLine, sub: "Single booking + invoice" },
@@ -2102,7 +2103,7 @@ export default function VaBooking() {
 
       {/* Optional inline lead lookup */}
       {leadLookupOpen && (
-        <Card className="mb-6 border border-slate-200 rounded-2xl shadow-sm">
+        <Card className="border border-slate-200 rounded-2xl shadow-sm">
           <CardContent className="p-4 space-y-3">
             <div className="relative">
               <RiSearchLine className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
@@ -2183,7 +2184,7 @@ export default function VaBooking() {
 
       {/* Jump links: one call workspace, four sections. Values persist when
           moving between them. */}
-      <nav aria-label="Booking sections" className="sticky top-14 z-20 -mx-1 mb-4 flex gap-1 overflow-x-auto rounded-xl border border-slate-200 bg-white/95 p-1 backdrop-blur">
+      <nav aria-label="Booking sections" className="sticky top-14 z-20 -mx-1 flex gap-1 overflow-x-auto rounded-xl border border-slate-200 bg-white/95 p-1 backdrop-blur">
         {[
           { id: "bk-sec-customer", label: "Customer" },
           { id: "bk-service", label: "Service" },

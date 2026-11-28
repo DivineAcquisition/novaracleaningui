@@ -18,6 +18,7 @@
 //
 // Zero hardcoded data.
 
+import { PAGE_DETAIL, PAGE_WIDE } from "@/components/admin/page-layout";
 import { AdminPageTitle } from "@/components/admin/AdminPageTitle";
 import {
   RiSearchLine,
@@ -194,7 +195,7 @@ export default function AdminCustomers() {
   }, [customers, search]);
 
   return (
-    <div className="space-y-5">
+    <div className={PAGE_WIDE}>
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
           <AdminPageTitle id="customers" />

@@ -1,5 +1,6 @@
 "use client";
 
+import { PAGE_DETAIL, PAGE_WIDE } from "@/components/admin/page-layout";
 import { AdminPageTitle } from "@/components/admin/AdminPageTitle";
 import { useCallback, useEffect, useState } from "react";
 import {
@@ -106,7 +107,7 @@ function gapLabel(gap: string): string {
 
 export default function AssistantConsole() {
   return (
-    <div className="mx-auto max-w-5xl space-y-6">
+    <div className={PAGE_DETAIL}>
       <header>
         <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-primary">Ask Novara</p>
         <AdminPageTitle id="assistant" />

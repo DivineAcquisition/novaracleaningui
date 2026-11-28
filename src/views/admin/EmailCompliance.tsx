@@ -1,5 +1,6 @@
 "use client";
 
+import { PAGE_DETAIL } from "@/components/admin/page-layout";
 import { AdminPageTitle } from "@/components/admin/AdminPageTitle";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
@@ -129,7 +130,7 @@ export default function EmailCompliance() {
 
   if (loading || !identity) {
     return (
-      <div className="space-y-2">
+      <div className={PAGE_DETAIL}>
         <AdminPageTitle id="email" />
         <p className="text-sm text-slate-500" role="status">
           {loading ? "Loading email settings…" : "Email settings aren’t available right now. Refresh to try again."}
@@ -143,7 +144,7 @@ export default function EmailCompliance() {
     setIdentity({ ...identity, mailingAddress: { ...address, [key]: value } });
 
   return (
-    <div className="mx-auto max-w-5xl space-y-8 p-4 md:p-6">
+    <div className={PAGE_DETAIL}>
       <div>
         <AdminPageTitle id="email" />
         <p className="mt-1 text-sm text-slate-600">Every send has one type. The type builds the footer from these details.</p>

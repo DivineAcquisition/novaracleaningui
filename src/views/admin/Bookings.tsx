@@ -8,6 +8,7 @@
 // in the customer portal, plus the admin-only refund-and-cancel and
 // hard cancel-without-refund.
 
+import { PAGE_DETAIL, PAGE_WIDE } from "@/components/admin/page-layout";
 import { navTitle } from "@/components/admin/admin-nav";
 import { SectionTabs } from "@/components/ui/section-tabs";
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
@@ -453,7 +454,7 @@ export default function AdminBookings({
   }
 
   return (
-    <div className="space-y-5">
+    <div className={PAGE_WIDE}>
       <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
         <div>
           {/* Same style as AdminPageTitle; the title is a prop because Business Accounts reuses this list as "Jobs". */}

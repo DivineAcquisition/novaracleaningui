@@ -8,6 +8,7 @@
 //   Pay Rates     — crew-size revenue-share configuration
 //   Run Payroll   — Stripe Connect batch of Extra Pay (Custom Payout Stripe paused)
 
+import { PAGE_DETAIL, PAGE_WIDE } from "@/components/admin/page-layout";
 import { AdminPageTitle } from "@/components/admin/AdminPageTitle";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
@@ -30,7 +31,7 @@ export default function AdminPayroll() {
   }, []);
 
   return (
-    <div className="space-y-5">
+    <div className={PAGE_WIDE}>
       <div>
         <AdminPageTitle id="pay" />
         <p className="text-sm text-slate-500 mt-1">

@@ -14,6 +14,7 @@
 // zero, because reading a source outage as a zero is how you end up in a
 // performance conversation about nothing.
 
+import { PAGE_DETAIL, PAGE_WIDE } from "@/components/admin/page-layout";
 import { AdminPageTitle } from "@/components/admin/AdminPageTitle";
 import { SectionTabs } from "@/components/ui/section-tabs";
 import {
@@ -271,7 +272,7 @@ export default function VaPerformance() {
   };
 
   return (
-    <div className="space-y-5">
+    <div className={PAGE_WIDE}>
       <div className="flex flex-wrap items-start gap-3">
         <div className="min-w-0">
           <AdminPageTitle id="va-performance" />

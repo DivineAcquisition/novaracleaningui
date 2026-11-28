@@ -1,5 +1,6 @@
 "use client";
 
+import { PAGE_DETAIL, PAGE_WIDE } from "@/components/admin/page-layout";
 import { AdminPageTitle } from "@/components/admin/AdminPageTitle";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
@@ -78,7 +79,7 @@ export default function ComplianceCenter() {
   };
 
   return (
-    <div className="space-y-8 p-4 md:p-6 max-w-5xl">
+    <div className={PAGE_DETAIL}>
       <header>
         <AdminPageTitle id="compliance" />
         <p className="mt-1 text-sm text-muted-foreground">
