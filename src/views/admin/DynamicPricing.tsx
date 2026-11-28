@@ -24,8 +24,8 @@
 // quotes keep pointing at the version that priced them, so any past price is
 // reconstructable exactly.
 
+import { AdminPageHeader } from "@/components/admin/AdminPageHeader";
 import { PAGE_DETAIL, PAGE_WIDE } from "@/components/admin/page-layout";
-import { AdminPageTitle } from "@/components/admin/AdminPageTitle";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { format } from "date-fns";
 import { toast } from "sonner";
@@ -293,23 +293,17 @@ export default function DynamicPricing() {
     <div className={PAGE_WIDE}>
       <SEO title="Dynamic Pricing — Admin" description="Zones, demand-reactive pricing, guardrails." noindex />
 
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <AdminPageTitle id="pricing" />
-          <p className="text-sm text-slate-500 mt-0.5">
-            Zones · demand-reactive adjustment · guardrails. Active config{" "}
-            <Badge variant="outline" className="align-middle">v{configVersion}</Badge>
-          </p>
-        </div>
-        <div className="flex items-center gap-2">
-          <Badge className={cn(config.demand.enabled ? "bg-emerald-600" : "bg-slate-500")}>
+      <AdminPageHeader
+        id="pricing"
+        lead={<>Zones · demand-reactive adjustment · guardrails. Active config{" "}
+            <Badge variant="outline" className="align-middle">v{configVersion}</Badge></>}
+        actions={<><Badge className={cn(config.demand.enabled ? "bg-emerald-600" : "bg-slate-500")}>
             Reactive: {config.demand.enabled ? "LIVE" : "off"}
           </Badge>
           <Badge className={cn(config.demand.shadow_mode ? "bg-violet-600" : "bg-slate-400")}>
             Shadow: {config.demand.shadow_mode ? "on" : "off"}
-          </Badge>
-        </div>
-      </div>
+          </Badge></>}
+      />
 
       {/* Discrepancy banner — stays up until admin confirms the base table */}
       {!config.base_tables.reconciled && (

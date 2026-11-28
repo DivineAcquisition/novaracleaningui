@@ -6,8 +6,8 @@
 // ongoing account: clients, jobs, book-a-site, recurring, COI, STR hosts,
 // property-manager portfolios, published checklists, and comms.
 
+import { AdminPageHeader } from "@/components/admin/AdminPageHeader";
 import { PAGE_DETAIL, PAGE_WIDE } from "@/components/admin/page-layout";
-import { AdminPageTitle } from "@/components/admin/AdminPageTitle";
 import { SectionTabs } from "@/components/ui/section-tabs";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import {
@@ -60,12 +60,10 @@ export default function CommercialHub() {
 
   return (
     <div className={PAGE_WIDE}>
-      <div>
-        <AdminPageTitle id="accounts" />
-        <p className="mt-1 text-sm text-muted-foreground">
-          Business accounts, commercial jobs, STR hosts, property-manager portfolios, certificates, and recurring schedules. Sending an offer lives on Proposals.
-        </p>
-      </div>
+      <AdminPageHeader
+        id="accounts"
+        lead={<>Business accounts, commercial jobs, STR hosts, property-manager portfolios, certificates, and recurring schedules. Sending an offer lives on Proposals.</>}
+      />
 
       <SectionTabs
         label="Business account sections"

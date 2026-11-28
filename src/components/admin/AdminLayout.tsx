@@ -283,7 +283,7 @@ function AdminMain({
                 </>
               ) : null}
               <active.icon aria-hidden className="size-[18px] shrink-0 text-[#6838ef]" />
-              {/* Each page renders its own <h1> (AdminPageTitle); this is the location label. */}
+              {/* Each page renders its own <h1> (AdminPageHeader); this is the location label. */}
               <p className="text-sm font-semibold text-[#211a35] truncate tracking-tight">{active.title}</p>
             </>
           ) : (

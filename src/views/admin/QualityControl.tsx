@@ -14,8 +14,8 @@
 // Dashboard: open issues by severity, issues by cleaner, issue rate, and
 // documentation compliance (undocumented completed jobs surfaced loudly).
 
+import { AdminPageHeader } from "@/components/admin/AdminPageHeader";
 import { PAGE_DETAIL, PAGE_WIDE } from "@/components/admin/page-layout";
-import { AdminPageTitle } from "@/components/admin/AdminPageTitle";
 import { SectionTabs } from "@/components/ui/section-tabs";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
@@ -353,15 +353,10 @@ export default function QualityControl() {
 
   return (
     <div className={PAGE_WIDE}>
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <AdminPageTitle id="qc" />
-          <p className="text-sm text-slate-500 mt-0.5">
-            A documented job is a defensible job — photos and checklist in Supabase, a Stripe evidence set of one file per evidence type.
-          </p>
-        </div>
-        <div className="flex items-center gap-2">
-          <Select value={clientType} onValueChange={setClientType}>
+      <AdminPageHeader
+        id="qc"
+        lead={<>A documented job is a defensible job — photos and checklist in Supabase, a Stripe evidence set of one file per evidence type.</>}
+        actions={<><Select value={clientType} onValueChange={setClientType}>
             <SelectTrigger className="w-[170px]"><SelectValue /></SelectTrigger>
             <SelectContent>
               <SelectItem value="all">All client types</SelectItem>
@@ -371,9 +366,8 @@ export default function QualityControl() {
           <Button variant="outline" onClick={() => void load()} disabled={loading}>
             <RiRefreshLine className={cn("w-4 h-4 mr-1.5", loading && "animate-spin")} /> Refresh
           </Button>
-          <SiteFindingTemplatesButton />
-        </div>
-      </div>
+          <SiteFindingTemplatesButton /></>}
+      />
 
       {/* ─── Dashboard cards ───────────────────────────────────────────── */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">

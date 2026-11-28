@@ -268,10 +268,16 @@ async function main() {
       await page.goto(`${BASE}${item.href}`, { waitUntil: "domcontentloaded" });
       const title = await page.locator("main h1").first().innerText({ timeout: 90_000 }).catch(() => "(no h1)");
       const count = await page.locator("h1").count();
+      // Every title sits in the shared AdminPageHeader (header > div > h1, Selestial's layout).
+      const shared = await page.locator("main h1").first().evaluate((h) => {
+        const header = h.parentElement?.parentElement;
+        return !!header && header.tagName === "HEADER" && header.className.includes("items-end") && header.className.includes("justify-between");
+      }).catch(() => false);
+      if (!shared) mismatches.push(`${item.href}: title not in the shared page header`);
       if (title.trim() !== item.label) mismatches.push(`${item.href}: "${title.trim()}" ≠ "${item.label}"`);
       if (count !== 1) mismatches.push(`${item.href}: ${count} h1 elements`);
     }
-    check(`all ${items.length} page titles match the sidebar, one h1 each`, mismatches.length === 0, mismatches);
+    check(`all ${items.length} page titles match the sidebar, one h1 each, in the shared header`, mismatches.length === 0, mismatches);
   }
 
   // ── Radix Select portal ──

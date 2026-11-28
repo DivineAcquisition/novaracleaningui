@@ -14,8 +14,8 @@
 // - All actions hit the existing cleaner-admin-action edge fn.
 // - Zero hardcoded data. Realtime row updates via Supabase channel.
 
+import { AdminPageHeader } from "@/components/admin/AdminPageHeader";
 import { PAGE_DETAIL, PAGE_WIDE } from "@/components/admin/page-layout";
-import { AdminPageTitle } from "@/components/admin/AdminPageTitle";
 import { SectionTabs } from "@/components/ui/section-tabs";
 import { useEffect, useMemo, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
@@ -492,26 +492,11 @@ export default function AdminCleaners() {
 
   return (
     <div className={PAGE_WIDE}>
-      <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
-        <div>
-          {/* The sidebar's label: Applicants is where "Hiring & Onboarding" takes VAs. */}
-          <AdminPageTitle id={section === "applicants" ? "hiring" : "cleaners"} />
-          <p className="text-sm text-slate-500">{SECTION_COPY[section].subtitle}</p>
-          <SectionTabs
-            className="mt-2"
-            label="Cleaner sections"
-            value={section}
-            onChange={setSection}
-            tabs={[
-              { id: "contractors", label: "Contractors" },
-              { id: "applicants", label: "Applicants" },
-              { id: "urgent-hire", label: "Urgent Hire" },
-              { id: "pulse-check", label: "Pulse check" },
-              { id: "crews", label: "Crews" },
-            ]}
-          />
-        </div>
-        {section === "contractors" && (
+      {/* The sidebar's label: Applicants is where "Hiring & Onboarding" takes VAs. */}
+      <AdminPageHeader
+        id={section === "applicants" ? "hiring" : "cleaners"}
+        lead={SECTION_COPY[section].subtitle}
+        actions={section === "contractors" && (
           <div className="flex flex-wrap items-center gap-3">
             <div className="flex flex-wrap items-center gap-2 text-[11px]">
               <span className="inline-flex items-center gap-1.5 px-2 py-1 rounded-full bg-violet-50 text-violet-700 border border-violet-200">
@@ -538,7 +523,20 @@ export default function AdminCleaners() {
             </Button>
           </div>
         )}
-      </div>
+      />
+
+      <SectionTabs
+        label="Cleaner sections"
+        value={section}
+        onChange={setSection}
+        tabs={[
+          { id: "contractors", label: "Contractors" },
+          { id: "applicants", label: "Applicants" },
+          { id: "urgent-hire", label: "Urgent Hire" },
+          { id: "pulse-check", label: "Pulse check" },
+          { id: "crews", label: "Crews" },
+        ]}
+      />
 
       {section === "applicants" && <ApplicantsPipeline />}
 

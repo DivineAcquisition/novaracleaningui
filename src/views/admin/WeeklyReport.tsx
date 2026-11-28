@@ -4,8 +4,8 @@
 // weekly-report-generate edge function (cron + on demand). This page lists
 // history, opens the PDF, and lets admin change the Monday-morning window.
 
+import { AdminPageHeader } from "@/components/admin/AdminPageHeader";
 import { PAGE_DETAIL, PAGE_WIDE } from "@/components/admin/page-layout";
-import { AdminPageTitle } from "@/components/admin/AdminPageTitle";
 import {
   RiExternalLinkLine,
   RiFileChartLine,
@@ -171,19 +171,13 @@ export default function WeeklyReport() {
 
   return (
     <div className={PAGE_DETAIL}>
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div>
-          <p className="text-[11px] uppercase tracking-[0.12em] font-bold text-[#6838ef]">Reporting</p>
-          <AdminPageTitle id="weekly-report" className="mt-0.5" />
-          <p className="text-sm font-medium text-slate-700">Sales, retention &amp; growth</p>
-          <p className="text-sm text-slate-500 mt-1 max-w-2xl">
-            Auto-generated Monday morning covering the prior Mon–Sun. Every figure is pulled from
+      <AdminPageHeader
+        id="weekly-report"
+        eyebrow={<>Reporting · Sales, retention &amp; growth</>}
+        lead={<>Auto-generated Monday morning covering the prior Mon–Sun. Every figure is pulled from
             live systems; missing sources show as unavailable. Insights cite those numbers and do
-            not change budgets or pricing.
-          </p>
-        </div>
-        <div className="flex flex-wrap gap-2">
-          <Button variant="outline" size="sm" onClick={() => setShowSettings((v) => !v)}>
+            not change budgets or pricing.</>}
+        actions={<><Button variant="outline" size="sm" onClick={() => setShowSettings((v) => !v)}>
             <RiSettings3Line className="w-4 h-4 mr-1.5" />
             Schedule
           </Button>
@@ -199,9 +193,8 @@ export default function WeeklyReport() {
           >
             {busy ? <RiLoader4Line className="w-4 h-4 mr-1.5 animate-spin" /> : <RiPlayLine className="w-4 h-4 mr-1.5" />}
             Generate last week
-          </Button>
-        </div>
-      </div>
+          </Button></>}
+      />
 
       {showSettings && settings && (
         <Card className="p-4 space-y-3 border-slate-200">

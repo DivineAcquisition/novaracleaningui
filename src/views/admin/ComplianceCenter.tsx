@@ -1,7 +1,7 @@
 "use client";
 
+import { AdminPageHeader } from "@/components/admin/AdminPageHeader";
 import { PAGE_DETAIL, PAGE_WIDE } from "@/components/admin/page-layout";
-import { AdminPageTitle } from "@/components/admin/AdminPageTitle";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import {
@@ -80,12 +80,10 @@ export default function ComplianceCenter() {
 
   return (
     <div className={PAGE_DETAIL}>
-      <header>
-        <AdminPageTitle id="compliance" />
-        <p className="mt-1 text-sm text-muted-foreground">
-          Legal text on this page is a draft until counsel marks it reviewed. Customers never see the draft label.
-        </p>
-      </header>
+      <AdminPageHeader
+        id="compliance"
+        lead={<>Legal text on this page is a draft until counsel marks it reviewed. Customers never see the draft label.</>}
+      />
 
       {notice ? <p className="rounded-md border border-border bg-muted px-3 py-2 text-sm">{notice}</p> : null}
 

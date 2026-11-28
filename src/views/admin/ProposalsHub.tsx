@@ -1,7 +1,7 @@
 "use client";
 
+import { AdminPageHeader } from "@/components/admin/AdminPageHeader";
 import { PAGE_DETAIL, PAGE_WIDE } from "@/components/admin/page-layout";
-import { AdminPageTitle } from "@/components/admin/AdminPageTitle";
 import { SectionTabs } from "@/components/ui/section-tabs";
 import { useCallback, useEffect, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
@@ -106,17 +106,12 @@ export default function ProposalsHub() {
 
   return (
     <div className={PAGE_WIDE}>
-      <div className="flex items-start justify-between gap-3">
-        <div>
-          <p className="mb-1 text-[10px] font-semibold uppercase tracking-[0.08em] text-slate-400">STR · Office · Commercial · Property Manager</p>
-          <AdminPageTitle id="proposals" />
-          <p className="mt-1 text-sm text-muted-foreground">
-            Office and commercial: request creates a searchable prospect, then queue → firm price → send.
-            STR and property managers start on Send with the home details. A request never creates a job.
-          </p>
-        </div>
-        <div className="shrink-0 flex items-center gap-2 pt-1">
-          {CONFIG_TABS.map((t) => (
+      <AdminPageHeader
+        id="proposals"
+        eyebrow={<>STR · Office · Commercial · Property Manager</>}
+        lead={<>Office and commercial: request creates a searchable prospect, then queue → firm price → send.
+            STR and property managers start on Send with the home details. A request never creates a job.</>}
+        actions={<>{CONFIG_TABS.map((t) => (
             <button
               key={t.id}
               type="button"
@@ -128,9 +123,8 @@ export default function ProposalsHub() {
             >
               {t.label}
             </button>
-          ))}
-        </div>
-      </div>
+          ))}</>}
+      />
 
       <SectionTabs
         label="Proposal sections"

@@ -7,8 +7,8 @@
 // the va_admin_portal_access migration). Only admins can manage the team
 // — the admin-create-team-user edge function enforces this server-side.
 
+import { AdminPageHeader } from "@/components/admin/AdminPageHeader";
 import { PAGE_DETAIL, PAGE_WIDE } from "@/components/admin/page-layout";
-import { AdminPageTitle } from "@/components/admin/AdminPageTitle";
 import { useEffect, useState } from "react";
 import {
   RiUserAddLine,
@@ -179,15 +179,11 @@ export default function AdminTeam() {
 
   return (
     <div className={PAGE_WIDE}>
-      <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
-        <div>
-          <AdminPageTitle id="team" />
-          <p className="text-sm text-slate-500">
-            Admins and VAs who can sign into this console. VAs get the same
-            workspace; only admins can manage the team.
-          </p>
-        </div>
-        <Button
+      <AdminPageHeader
+        id="team"
+        lead={<>Admins and VAs who can sign into this console. VAs get the same
+            workspace; only admins can manage the team.</>}
+        actions={<><Button
           variant="outline"
           className="border-slate-200 text-slate-700"
           onClick={() => void load()}
@@ -195,8 +191,8 @@ export default function AdminTeam() {
         >
           <RiRefreshLine className={cn("w-4 h-4 mr-1.5", loading && "animate-spin")} />
           Refresh
-        </Button>
-      </div>
+        </Button></>}
+      />
 
       {/* VA onboarding approval queue (team.novaracleaning.com applicants) */}
       <VaOnboardingQueue />

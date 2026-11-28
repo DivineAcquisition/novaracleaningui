@@ -8,8 +8,8 @@
 //   Pay Rates     — crew-size revenue-share configuration
 //   Run Payroll   — Stripe Connect batch of Extra Pay (Custom Payout Stripe paused)
 
+import { AdminPageHeader } from "@/components/admin/AdminPageHeader";
 import { PAGE_DETAIL, PAGE_WIDE } from "@/components/admin/page-layout";
-import { AdminPageTitle } from "@/components/admin/AdminPageTitle";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -32,14 +32,12 @@ export default function AdminPayroll() {
 
   return (
     <div className={PAGE_WIDE}>
-      <div>
-        <AdminPageTitle id="pay" />
-        <p className="text-sm text-slate-500 mt-1">
-          Confirm amounts in Custom Payout (notifies the cleaner) and Extra Pay.
+      <AdminPageHeader
+        id="pay"
+        lead={<>Confirm amounts in Custom Payout (notifies the cleaner) and Extra Pay.
           Stripe transfers for Custom Payout are paused — mark paid when you&apos;ve paid them.
-          Run Payroll still sends Extra Pay through Stripe Connect when funds are available.
-        </p>
-      </div>
+          Run Payroll still sends Extra Pay through Stripe Connect when funds are available.</>}
+      />
       <Tabs defaultValue="payout" className="space-y-4">
         <TabsList variant="chips" aria-label="Cleaner Pay sections">
           <TabsTrigger value="payout">Custom Payout</TabsTrigger>

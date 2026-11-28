@@ -10,8 +10,8 @@
 // evening Eastern, and on days with no jobs the 30-day chart now falls back
 // to actual bookings so it is not a strip of empty bars.
 
+import { AdminPageHeader } from "@/components/admin/AdminPageHeader";
 import { PAGE_DETAIL, PAGE_WIDE } from "@/components/admin/page-layout";
-import { AdminPageTitle } from "@/components/admin/AdminPageTitle";
 import { useEffect, useState } from "react";
 import { buildTodayExceptions, exceptionWindow, type ExceptionJob, type TodayException } from "@/lib/today-exceptions";
 import Link from "next/link";
@@ -315,14 +315,11 @@ export default function AdminDashboard() {
 
   return (
     <div className={PAGE_WIDE}>
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[#5126c7]">{todayLabel()}</p>
-          <AdminPageTitle id="today" />
-          <p className="text-sm text-muted-foreground">Eastern Time · what needs a decision first, then the schedule, then metrics.</p>
-        </div>
-        <div className="flex flex-wrap items-center gap-2">
-          <QuickLink href="/admin/csr" icon={RiFileEditLine} label="New Booking" primary />
+      <AdminPageHeader
+        id="today"
+        eyebrow={<>{todayLabel()}</>}
+        lead={<>Eastern Time · what needs a decision first, then the schedule, then metrics.</>}
+        actions={<><QuickLink href="/admin/csr" icon={RiFileEditLine} label="New Booking" primary />
           <QuickLink href="/admin/operations" icon={RiAlarmWarningLine} label="Dispatch & Coverage" />
           <button
             type="button"
@@ -332,9 +329,8 @@ export default function AdminDashboard() {
             className="grid h-9 w-9 place-items-center rounded-[9px] border border-[#d5dae5] bg-white text-muted-foreground transition hover:text-foreground disabled:opacity-50"
           >
             <RiRefreshLine className={cn("h-4 w-4", loading && "animate-spin")} />
-          </button>
-        </div>
-      </div>
+          </button></>}
+      />
 
       <ExceptionsPanel
         loading={loading}

@@ -21,8 +21,8 @@
 //   * sticky right rail with the live quote in a brand-gradient card,
 //     premium CTA, and an inline "still needed" requirements list.
 
+import { AdminPageHeader } from "@/components/admin/AdminPageHeader";
 import { PAGE_DETAIL, PAGE_WIDE } from "@/components/admin/page-layout";
-import { AdminPageTitle } from "@/components/admin/AdminPageTitle";
 import {
   RiArrowRightLine,
   RiArrowLeftSLine,
@@ -1969,9 +1969,9 @@ export default function VaBooking() {
       <SEO title="New Booking · Novara" noindex />
 
       {/* Page header — SaaS eyebrow + title + actions */}
-      <header>
-        <div className="flex items-center gap-2 mb-1.5">
-          <span className="text-[10px] font-bold tracking-[0.12em] uppercase text-violet-700/80 bg-violet-50 border border-violet-200/70 rounded-full px-2 py-0.5">
+      <AdminPageHeader
+        id="new-booking"
+        eyebrow={<><span className="rounded-full border border-violet-200 bg-violet-50 px-2 py-0.5 text-[10px] tracking-[0.12em] text-violet-700">
             Workspace · Internal
           </span>
           {linkedLead && (
@@ -1983,19 +1983,11 @@ export default function VaBooking() {
             <Badge className="bg-slate-100 text-slate-700 border-0 hover:bg-slate-100 text-[10px]">
               Existing customer · {linkedCustomerId.slice(0, 8)}
             </Badge>
-          )}
-        </div>
-        <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
-          <div>
-            <AdminPageTitle id="new-booking" />
-            <p className="text-sm text-slate-500 mt-1 max-w-2xl">
-              {isRecurring
+          )}</>}
+        lead={<>{isRecurring
                 ? "Set up a recurring plan on behalf of a customer — the engine auto-books every cycle and assigns the preferred cleaner."
-                : "Build a booking on behalf of a customer — quote, schedule, dispatch, and bill in a single flow."}
-            </p>
-          </div>
-          <div className="flex flex-wrap items-center gap-2 sm:shrink-0">
-            <PartnerOnboardingLinkDialog
+                : "Build a booking on behalf of a customer — quote, schedule, dispatch, and bill in a single flow."}</>}
+        actions={<><PartnerOnboardingLinkDialog
               name={`${firstName} ${lastName}`.trim()}
               email={email}
               phone={phone}
@@ -2009,10 +2001,8 @@ export default function VaBooking() {
             >
               <RiUserSearchLine className="w-4 h-4 mr-1.5" />
               {leadLookupOpen ? "Close search" : "Search existing customer or lead"}
-            </Button>
-          </div>
-        </div>
-      </header>
+            </Button></>}
+      />
 
       {/* Booking type — one-time vs recurring. Both flows reuse every section
           below; only the submit path and a few controls differ. */}

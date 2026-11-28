@@ -14,8 +14,8 @@
 // zero, because reading a source outage as a zero is how you end up in a
 // performance conversation about nothing.
 
+import { AdminPageHeader } from "@/components/admin/AdminPageHeader";
 import { PAGE_DETAIL, PAGE_WIDE } from "@/components/admin/page-layout";
-import { AdminPageTitle } from "@/components/admin/AdminPageTitle";
 import { SectionTabs } from "@/components/ui/section-tabs";
 import {
   RiAlertLine,
@@ -273,16 +273,11 @@ export default function VaPerformance() {
 
   return (
     <div className={PAGE_WIDE}>
-      <div className="flex flex-wrap items-start gap-3">
-        <div className="min-w-0">
-          <AdminPageTitle id="va-performance" />
-          <p className="mt-0.5 text-sm text-slate-500">
-            Verified actuals beside self-reported EOD. Flags ask for an explanation — you decide the
-            outcome.
-          </p>
-        </div>
-        <div className="ml-auto flex gap-2">
-          <Button variant="outline" size="sm" onClick={sendAllLinks} disabled={sendingLinks}>
+      <AdminPageHeader
+        id="va-performance"
+        lead={<>Verified actuals beside self-reported EOD. Flags ask for an explanation — you decide the
+            outcome.</>}
+        actions={<><Button variant="outline" size="sm" onClick={sendAllLinks} disabled={sendingLinks}>
             <RiMailSendLine className={cn("mr-1.5 h-3.5 w-3.5", sendingLinks && "animate-pulse")} />
             Send EOD links
           </Button>
@@ -292,9 +287,8 @@ export default function VaPerformance() {
           </Button>
           <Button variant="outline" size="sm" onClick={() => void load()} disabled={loading}>
             Refresh
-          </Button>
-        </div>
-      </div>
+          </Button></>}
+      />
 
       <SectionTabs<Tab>
         label="VA Performance sections"

@@ -1,7 +1,7 @@
 "use client";
 
+import { AdminPageHeader } from "@/components/admin/AdminPageHeader";
 import { PAGE_DETAIL, PAGE_WIDE } from "@/components/admin/page-layout";
-import { AdminPageTitle } from "@/components/admin/AdminPageTitle";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { PIPELINE_STAGES } from "@/lib/contractor-intake/verification";
@@ -46,10 +46,10 @@ export default function ContractorIntakeAdmin() {
 
   return (
     <div className={PAGE_DETAIL}>
-      <header>
-        <AdminPageTitle id="hiring" />
-        <p className="mt-1 text-sm text-slate-600">Thresholds and pay rates are settings. Applicants do not see the draft label.</p>
-      </header>
+      <AdminPageHeader
+        id="hiring"
+        lead={<>Thresholds and pay rates are settings. Applicants do not see the draft label.</>}
+      />
       {wording.some((row) => row.status !== "reviewed") && (
         <div className="rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-950">
           <p className="font-semibold">{wording.filter((row) => row.status !== "reviewed").length} wording versions are still {WORDING_STATUS_LABEL}.</p>

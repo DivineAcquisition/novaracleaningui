@@ -18,8 +18,8 @@
 //
 // Zero hardcoded data.
 
+import { AdminPageHeader } from "@/components/admin/AdminPageHeader";
 import { PAGE_DETAIL, PAGE_WIDE } from "@/components/admin/page-layout";
-import { AdminPageTitle } from "@/components/admin/AdminPageTitle";
 import {
   RiSearchLine,
   RiMailLine,
@@ -196,15 +196,11 @@ export default function AdminCustomers() {
 
   return (
     <div className={PAGE_WIDE}>
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-        <div>
-          <AdminPageTitle id="customers" />
-          <p className="text-sm text-slate-500">
-            {customers.length} total accounts · only people who have completed a service
-            with us. Search, manage credits, refund bookings, send password resets.
-          </p>
-        </div>
-      </div>
+      <AdminPageHeader
+        id="customers"
+        lead={<>{customers.length} total accounts · only people who have completed a service
+            with us. Search, manage credits, refund bookings, send password resets.</>}
+      />
 
       <Card className="border-slate-200">
         <CardContent className="p-3">

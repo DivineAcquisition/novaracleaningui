@@ -20,8 +20,8 @@
 // deployed yet, the Members tab is built client-side from
 // customer_recurring_schedules so the page never errors out.
 
+import { AdminPageHeader } from "@/components/admin/AdminPageHeader";
 import { PAGE_DETAIL, PAGE_WIDE } from "@/components/admin/page-layout";
-import { AdminPageTitle } from "@/components/admin/AdminPageTitle";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
@@ -673,17 +673,12 @@ export default function AdminRecurringSchedules() {
 
   return (
     <div className={PAGE_WIDE}>
-      <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
-        <div>
-          <AdminPageTitle id="recurring" />
-          <p className="text-sm text-muted-foreground mt-1">
-            Every recurring client and their schedule in one hub. Each cycle auto-creates a confirmed booking,
+      <AdminPageHeader
+        id="recurring"
+        lead={<>Every recurring client and their schedule in one hub. Each cycle auto-creates a confirmed booking,
             assigns the previous/preferred cleaner, syncs GHL · Airtable · Calendar, and texts the customer their
-            self-service manage link.
-          </p>
-        </div>
-        <div className="flex flex-col items-stretch sm:items-end gap-2 shrink-0">
-          <Button onClick={() => router.push("/admin/csr?type=recurring")}>
+            self-service manage link.</>}
+        actions={<><Button onClick={() => router.push("/admin/csr?type=recurring")}>
             <RiAddLine className="w-4 h-4 mr-1.5" /> New recurring plan
           </Button>
           <div className="flex items-center gap-2 text-[11px] text-slate-500 justify-end">
@@ -709,9 +704,8 @@ export default function AdminRecurringSchedules() {
             </button>
             {/* keep tick referenced so the stamp re-renders while idle */}
             <span className="sr-only">{liveTick}</span>
-          </div>
-        </div>
-      </div>
+          </div></>}
+      />
 
       <div className="grid grid-cols-2 lg:grid-cols-5 gap-2 sm:gap-3">
         <InsightStat

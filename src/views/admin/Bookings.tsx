@@ -8,6 +8,7 @@
 // in the customer portal, plus the admin-only refund-and-cancel and
 // hard cancel-without-refund.
 
+import { AdminPageHeader } from "@/components/admin/AdminPageHeader";
 import { PAGE_DETAIL, PAGE_WIDE } from "@/components/admin/page-layout";
 import { navTitle } from "@/components/admin/admin-nav";
 import { SectionTabs } from "@/components/ui/section-tabs";
@@ -455,20 +456,14 @@ export default function AdminBookings({
 
   return (
     <div className={PAGE_WIDE}>
-      <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
-        <div>
-          {/* Same style as AdminPageTitle; the title is a prop because Business Accounts reuses this list as "Jobs". */}
-          <h1 className="font-heading text-2xl tracking-tight break-words text-slate-900">{title}</h1>
-          <p className="text-sm text-slate-500 mt-0.5">
-            {totalCount != null
+      <AdminPageHeader
+        title={title}
+        lead={<>{totalCount != null
               ? `${totalCount} ${scope === "commercial" ? "commercial " : ""}booking${totalCount === 1 ? "" : "s"} match current filters`
               : scope === "commercial"
                 ? "Cancel, reschedule, refund, or mark complete — the same control center as Bookings, for commercial and office jobs."
-                : "Cancel, reschedule, refund, or mark complete — admin control over every booking."}
-          </p>
-        </div>
-        <div className="flex flex-wrap gap-2">
-          {newJob && (
+                : "Cancel, reschedule, refund, or mark complete — admin control over every booking."}</>}
+        actions={<>{newJob && (
             <Button onClick={() => setCreating(true)} className="bg-violet-600 hover:bg-violet-700 text-white">
               {newJob.label}
             </Button>
@@ -476,9 +471,8 @@ export default function AdminBookings({
           <Button variant="outline" onClick={load} disabled={loading} className="border-slate-200">
             <RiRefreshLine className={cn("w-4 h-4 mr-1.5", loading && "animate-spin")} />
             Refresh
-          </Button>
-        </div>
-      </div>
+          </Button></>}
+      />
 
       {/* Saved views */}
       <SectionTabs<BookingViewId>

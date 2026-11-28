@@ -18,8 +18,8 @@
 // Dispatch's ?job= parameter still lands on the right card, because those URLs
 // are in sent emails and Discord alerts that we don't get to edit.
 
+import { AdminPageHeader } from "@/components/admin/AdminPageHeader";
 import { PAGE_DETAIL, PAGE_WIDE } from "@/components/admin/page-layout";
-import { AdminPageTitle } from "@/components/admin/AdminPageTitle";
 import { RiAlarmWarningLine, RiMapPin2Line, RiRefreshLine, RiRocket2Line } from "@/components/icons";
 import { useState } from "react";
 import { useSearchParams } from "next/navigation";
@@ -62,7 +62,10 @@ export default function Operations() {
 
   return (
     <div className={PAGE_WIDE}>
-      <AdminPageTitle id="dispatch" />
+      <AdminPageHeader
+        id="dispatch"
+        lead="What's at risk today, the offers out to cleaners, coverage on the map, and sync health."
+      />
       <Tabs value={tab} onValueChange={(v) => setTab(v as TabId)}>
         <TabsList variant="chips" aria-label="Dispatch & Coverage sections">
           {TABS.map(({ id, label, icon: Icon }) => (

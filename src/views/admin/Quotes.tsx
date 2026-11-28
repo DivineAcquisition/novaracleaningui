@@ -9,8 +9,8 @@
 // benefits block is highlighted automatically on membership quotes
 // (weekly / biweekly / monthly frequency).
 
+import { AdminPageHeader } from "@/components/admin/AdminPageHeader";
 import { PAGE_DETAIL, PAGE_WIDE } from "@/components/admin/page-layout";
-import { AdminPageTitle } from "@/components/admin/AdminPageTitle";
 import {
   RiSearchLine,
   RiMailLine,
@@ -440,21 +440,17 @@ export default function AdminQuotes() {
 
   return (
     <div className={PAGE_WIDE}>
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-        <div>
-          <AdminPageTitle id="quotes" />
-          <p className="text-sm text-slate-500">
-            Saved New Booking quotes and website custom-quote requests · send customer
-            checklists by email or SMS.
-          </p>
-        </div>
-        <Button asChild className="bg-violet-600 hover:bg-violet-700 text-white">
+      <AdminPageHeader
+        id="quotes"
+        lead={<>Saved New Booking quotes and website custom-quote requests · send customer
+            checklists by email or SMS.</>}
+        actions={<><Button asChild className="bg-violet-600 hover:bg-violet-700 text-white">
           <Link href="/admin/csr">
             <RiCalendarCheckLine className="w-4 h-4 mr-1.5" />
             New quote / book
           </Link>
-        </Button>
-      </div>
+        </Button></>}
+      />
 
       <Card className="border-slate-200">
         <CardContent className="p-3 flex flex-col sm:flex-row gap-3">

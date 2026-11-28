@@ -1,7 +1,7 @@
 "use client";
 
+import { AdminPageHeader } from "@/components/admin/AdminPageHeader";
 import { PAGE_DETAIL } from "@/components/admin/page-layout";
-import { AdminPageTitle } from "@/components/admin/AdminPageTitle";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
@@ -131,10 +131,10 @@ export default function EmailCompliance() {
   if (loading || !identity) {
     return (
       <div className={PAGE_DETAIL}>
-        <AdminPageTitle id="email" />
-        <p className="text-sm text-slate-500" role="status">
-          {loading ? "Loading email settings…" : "Email settings aren’t available right now. Refresh to try again."}
-        </p>
+        <AdminPageHeader
+          id="email"
+          lead={<span role="status">{loading ? "Loading email settings…" : "Email settings aren’t available right now. Refresh to try again."}</span>}
+        />
       </div>
     );
   }
@@ -145,10 +145,10 @@ export default function EmailCompliance() {
 
   return (
     <div className={PAGE_DETAIL}>
-      <div>
-        <AdminPageTitle id="email" />
-        <p className="mt-1 text-sm text-slate-600">Every send has one type. The type builds the footer from these details.</p>
-      </div>
+      <AdminPageHeader
+        id="email"
+        lead={<>Every send has one type. The type builds the footer from these details.</>}
+      />
 
       <section className="rounded-2xl border border-slate-200 bg-white p-4">
         <h2 className="font-semibold">What was already here</h2>

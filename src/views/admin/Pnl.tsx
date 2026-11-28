@@ -7,8 +7,8 @@
 // jobs show up before they finish). Contribution = job profit − ads − paid
 // expenses. The sheet is a one-way mirror of the same numbers.
 
+import { AdminPageHeader } from "@/components/admin/AdminPageHeader";
 import { PAGE_DETAIL, PAGE_WIDE } from "@/components/admin/page-layout";
-import { AdminPageTitle } from "@/components/admin/AdminPageTitle";
 import {
   RiExternalLinkLine,
   RiLineChartLine,
@@ -145,17 +145,12 @@ export default function AdminPnl() {
 
   return (
     <div className={PAGE_WIDE}>
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div>
-          <p className="text-[11px] uppercase tracking-[0.12em] font-bold text-[#6838ef]">Reporting</p>
-          <AdminPageTitle id="pnl" />
-          <p className="text-sm text-slate-500 mt-1 max-w-2xl">
-            Collected jobs, still-booked pipeline, ad spend, and contribution — Eastern Time, from
-            May 2026 on. The Google Sheet is a mirror of these numbers, not the source.
-          </p>
-        </div>
-        <div className="flex flex-wrap items-center gap-2">
-          <label className="text-xs font-semibold text-slate-500" htmlFor="pnl-month">
+      <AdminPageHeader
+        id="pnl"
+        eyebrow={<>Reporting</>}
+        lead={<>Collected jobs, still-booked pipeline, ad spend, and contribution — Eastern Time, from
+            May 2026 on. The Google Sheet is a mirror of these numbers, not the source.</>}
+        actions={<><label className="text-xs font-semibold text-slate-500" htmlFor="pnl-month">
             Month
           </label>
           <select
@@ -188,9 +183,8 @@ export default function AdminPnl() {
           <Button size="sm" className="bg-[#6838ef] hover:bg-[#5126c7] text-white" disabled={syncing} onClick={() => void syncSheet()}>
             {syncing ? <RiLoader4Line className="w-4 h-4 mr-1.5 animate-spin" /> : <RiLineChartLine className="w-4 h-4 mr-1.5" />}
             Sync sheet
-          </Button>
-        </div>
-      </div>
+          </Button></>}
+      />
 
       {error ? (
         <Card className="border-rose-200 bg-rose-50">

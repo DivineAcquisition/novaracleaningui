@@ -1,7 +1,7 @@
 "use client";
 
+import { AdminPageHeader } from "@/components/admin/AdminPageHeader";
 import { PAGE_DETAIL, PAGE_WIDE } from "@/components/admin/page-layout";
-import { AdminPageTitle } from "@/components/admin/AdminPageTitle";
 import { useCallback, useEffect, useState } from "react";
 import {
   RiAlertLine,
@@ -108,15 +108,13 @@ function gapLabel(gap: string): string {
 export default function AssistantConsole() {
   return (
     <div className={PAGE_DETAIL}>
-      <header>
-        <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-primary">Ask Novara</p>
-        <AdminPageTitle id="assistant" />
-        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted-foreground">
-          Policy articles, the review queue (nothing changes until you act), and Assistant Health.
+      <AdminPageHeader
+        id="assistant"
+        eyebrow={<>Ask Novara</>}
+        lead={<>Policy articles, the review queue (nothing changes until you act), and Assistant Health.
           How-the-tool-works answers still come from the generated guides — regenerate those by
-          editing the docs and shipping, the same cycle as before.
-        </p>
-      </header>
+          editing the docs and shipping, the same cycle as before.</>}
+      />
       <Tabs defaultValue="queue">
         <TabsList variant="chips" aria-label="Assistant Settings sections">
           <TabsTrigger value="queue">Review queue</TabsTrigger>
