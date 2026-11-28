@@ -90,12 +90,12 @@ const dollars = (cents: number) =>
 const EVENT_BADGE: Record<string, { label: string; className: string }> = {
   "booking.created":   { label: "Booking",  className: "bg-violet-100 text-violet-800 border-violet-200" },
   "booking.confirmed": { label: "Confirmed",className: "bg-violet-100 text-violet-800 border-violet-200" },
-  "booking.completed": { label: "Completed",className: "bg-blue-100 text-blue-800 border-blue-200" },
+  "booking.completed": { label: "Completed",className: "bg-emerald-50 text-emerald-800 border-emerald-200" },
   "booking.cancelled": { label: "Cancelled",className: "bg-rose-100 text-rose-800 border-rose-200" },
   booking_created:     { label: "Booking",  className: "bg-violet-100 text-violet-800 border-violet-200" },
   offer_sent:          { label: "Offer sent", className: "bg-indigo-100 text-indigo-800 border-indigo-200" },
   job_accepted:        { label: "Job accepted", className: "bg-violet-100 text-violet-800 border-violet-200" },
-  booking_completed:   { label: "Completed",className: "bg-blue-100 text-blue-800 border-blue-200" },
+  booking_completed:   { label: "Completed",className: "bg-emerald-50 text-emerald-800 border-emerald-200" },
   sms_out:             { label: "SMS out",  className: "bg-slate-100 text-slate-700 border-slate-200" },
   "lead.created":      { label: "Lead",     className: "bg-amber-100 text-amber-800 border-amber-200" },
   "sms.sent":          { label: "SMS out",  className: "bg-slate-100 text-slate-700 border-slate-200" },
@@ -655,7 +655,7 @@ function todayLabel(): string {
 
 const trendConfig = {
   bookings: { label: "Jobs", color: "#6838ef" },
-  revenue: { label: "Completed job value ($)", color: "#C9B6FF" },
+  revenue: { label: "Completed job value ($)", color: "#cfc2ff" },
 } satisfies ChartConfig;
 
 function TrendStrip({ rows }: { rows: DailyRow[] }) {

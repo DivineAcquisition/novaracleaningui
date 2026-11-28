@@ -455,7 +455,7 @@ interface VaRow {
 const VA_STATUS_TONE: Record<string, string> = {
   invited: "bg-violet-100 text-violet-700",
   started: "bg-slate-100 text-slate-600",
-  signed: "bg-blue-100 text-blue-700",
+  signed: "bg-violet-600 text-white",
   submitted: "bg-amber-100 text-amber-800",
   approved: "bg-emerald-100 text-emerald-700",
   rejected: "bg-rose-100 text-rose-700",

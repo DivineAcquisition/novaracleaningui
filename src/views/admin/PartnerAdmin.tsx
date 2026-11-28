@@ -71,13 +71,13 @@ const ordinal = (n: number) => {
 
 const STATUS_TONE: Record<string, string> = {
   unassigned_alert: "bg-amber-100 text-amber-700",
-  paid: "bg-blue-100 text-blue-700",
+  paid: "bg-white text-slate-700 ring-1 ring-slate-300",
   assigned: "bg-violet-100 text-violet-700",
   cleaner_confirmed: "bg-emerald-100 text-emerald-700",
   completed: "bg-emerald-100 text-emerald-700",
   pending_payment: "bg-slate-100 text-slate-500",
   cancelled: "bg-slate-100 text-slate-400",
-  in_progress: "bg-blue-100 text-blue-700",
+  in_progress: "bg-violet-600 text-white",
 };
 
 export default function PartnerAdmin() {

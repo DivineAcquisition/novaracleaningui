@@ -75,16 +75,16 @@ interface Pin {
 const CLEANER_COLOR: Record<string, string> = {
   active: "#10b981",
   pending: "#f59e0b",
-  inactive: "#94a3b8",
-  terminated: "#f43f5e",
+  inactive: "#98a2b3",
+  terminated: "#ef4444",
 };
 const BOOKING_COLOR: Record<string, string> = {
   confirmed: "#10b981",
-  assigned: "#6366f1",
-  completed: "#3b82f6",
+  assigned: "#6838ef",
+  completed: "#8e6df6",
   pending_payment: "#f59e0b",
   pending_details: "#f59e0b",
-  cancelled: "#9ca3af",
+  cancelled: "#98a2b3",
 };
 
 export default function AdminMap() {
@@ -241,7 +241,7 @@ export default function AdminMap() {
         kind: "cleaner",
         lat,
         lng,
-        color: CLEANER_COLOR[(c.status || "pending").toLowerCase()] || "#94a3b8",
+        color: CLEANER_COLOR[(c.status || "pending").toLowerCase()] || "#98a2b3",
         title: `${c.first_name || ""} ${c.last_name || ""}`.trim() || "Cleaner",
         subtitle: `${c.pay_tier || "Tier —"} · ZIPs: ${(c.service_zip_codes || []).slice(0, 4).join(", ") || "—"}`,
       });
@@ -262,7 +262,7 @@ export default function AdminMap() {
         kind: "booking",
         lat,
         lng,
-        color: BOOKING_COLOR[b.status || ""] || "#3b82f6",
+        color: BOOKING_COLOR[b.status || ""] || "#8e6df6",
         title: `#${b.booking_number || b.id.slice(0, 6)} · ${[b.first_name, b.last_name].filter(Boolean).join(" ")}`,
         subtitle: `${b.service_date || "—"} · ${b.service_type || ""} · ${b.city || ""} ${b.zip_code || ""}`,
       });
@@ -278,7 +278,7 @@ export default function AdminMap() {
         kind: "gps",
         lat: p.lat,
         lng: p.lng,
-        color: p.status === "clocked_in" ? "#a855f7" : "#94a3b8",
+        color: p.status === "clocked_in" ? "#5126c7" : "#98a2b3",
         title: `${p.cleanerName || "Cleaner"} · ${p.status}`,
         subtitle: `Last ping: ${p.pingedAt ? new Date(p.pingedAt).toLocaleTimeString() : "—"}${p.activeBookingNumber ? ` · on NVC-${String(p.activeBookingNumber).padStart(4, "0")}` : ""}`,
       });
@@ -308,7 +308,7 @@ export default function AdminMap() {
         },
       });
       const info = new (window as any).google.maps.InfoWindow({
-        content: `<div style="font-family:inherit;color:#0f172a;padding:2px 4px;max-width:260px"><strong>${escapeHtml(p.title)}</strong><br/><span style="color:#64748b;font-size:12px">${escapeHtml(p.subtitle)}</span></div>`,
+        content: `<div style="font-family:inherit;color:#0f172a;padding:2px 4px;max-width:260px"><strong>${escapeHtml(p.title)}</strong><br/><span style="color:#667085;font-size:12px">${escapeHtml(p.subtitle)}</span></div>`,
       });
       marker.addListener("click", () => info.open(mapRef.current, marker));
       bounds.extend({ lat: p.lat, lng: p.lng });
@@ -409,9 +409,9 @@ export default function AdminMap() {
           <div className="flex items-center gap-3 text-[11px] text-slate-600 mt-3 px-1 flex-wrap">
             <Legend dot="#10b981" label="Active cleaner / confirmed booking" />
             <Legend dot="#f59e0b" label="Pending" />
-            <Legend dot="#3b82f6" label="Completed booking" />
-            <Legend dot="#a855f7" label="Apploye clocked in" />
-            <Legend dot="#94a3b8" label="Inactive / no slot" />
+            <Legend dot="#8e6df6" label="Completed booking" />
+            <Legend dot="#5126c7" label="Apploye clocked in" />
+            <Legend dot="#98a2b3" label="Inactive / no slot" />
           </div>
           {apployeConfigured === false && (
             <div className="mt-3 rounded-xl border border-sky-200 bg-sky-50 p-3 text-[12px] text-sky-900">

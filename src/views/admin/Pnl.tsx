@@ -57,7 +57,7 @@ type PnlResponse = {
 };
 
 const STATUS_STYLE: Record<string, string> = {
-  completed: "bg-blue-100 text-blue-800 border-blue-200",
+  completed: "bg-emerald-50 text-emerald-800 border-emerald-200",
   confirmed: "bg-violet-100 text-violet-800 border-violet-200",
   assigned: "bg-indigo-100 text-indigo-800 border-indigo-200",
   pending_payment: "bg-amber-100 text-amber-800 border-amber-200",

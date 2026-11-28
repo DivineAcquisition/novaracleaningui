@@ -107,7 +107,7 @@ interface CreditBalance {
 
 const STATUS_BADGE: Record<string, string> = {
   confirmed: "bg-violet-100 text-violet-800 border-violet-200",
-  completed: "bg-blue-100 text-blue-800 border-blue-200",
+  completed: "bg-emerald-50 text-emerald-800 border-emerald-200",
   cancelled: "bg-rose-100 text-rose-800 border-rose-200",
   pending_payment: "bg-amber-100 text-amber-800 border-amber-200",
   pending_details: "bg-amber-100 text-amber-800 border-amber-200",
