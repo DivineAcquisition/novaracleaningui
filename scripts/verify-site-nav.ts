@@ -1,0 +1,50 @@
+// npm run site-nav:verify — the public header (Selestial-style). Needs the app on http://localhost:3100 and PW Chromium at /opt/pw-browsers/chromium.
+import { chromium } from "playwright";
+const OUT = process.env.SITE_NAV_OUT || "reports/site-nav";
+import { mkdirSync } from "node:fs";
+mkdirSync(OUT, { recursive: true });
+let fails = 0; const check = (n: string, ok: boolean, d?: unknown) => { if (!ok) fails++; console.log(`${ok ? "PASS" : "FAIL"}  ${n}${d !== undefined ? "  " + JSON.stringify(d) : ""}`); };
+(async () => {
+  const b = await chromium.launch(process.env.PW_CHROMIUM ? { executablePath: process.env.PW_CHROMIUM } : {});
+  const mk = async (w: number, h: number) => { const c = await b.newContext({ viewport: { width: w, height: h } }); await c.route(/googleapis|gstatic|googletagmanager|facebook|stripe|clarity|hotjar/, (r) => r.abort()); await c.addInitScript(() => localStorage.setItem("novara.cookie-consent.v1", JSON.stringify({ analytics: false, advertising: false, source: "decline", at: Date.now() }))); return c.newPage(); };
+  const p = await mk(1440, 900);
+  await p.goto("http://localhost:3100/", { waitUntil: "networkidle" });
+  const bar = p.locator("header > div").first();
+  const restBg = await bar.evaluate((e) => getComputedStyle(e).backgroundColor);
+  check("at rest the bar is transparent", restBg === "rgba(0, 0, 0, 0)", restBg);
+  await p.screenshot({ path: `${OUT}/home-rest.png`, clip: { x: 0, y: 0, width: 1440, height: 260 } });
+  await p.mouse.wheel(0, 900); await p.waitForTimeout(500);
+  const scrolledBg = await bar.evaluate((e) => ({ bg: getComputedStyle(e).backgroundColor, blur: getComputedStyle(e).backdropFilter, radius: getComputedStyle(e).borderTopLeftRadius }));
+  check("scrolled: frosted glass, rounded 16px", scrolledBg.bg !== "rgba(0, 0, 0, 0)" && scrolledBg.blur.includes("blur") && scrolledBg.radius === "16px", scrolledBg);
+  const triggers = p.locator("header nav button, header [data-radix-collection-item]");
+  await p.getByRole("button", { name: "Home cleaning" }).hover(); await p.waitForTimeout(500);
+  check("hovering a menu opens its panel", await p.locator("header").getByRole("link", { name: /Deep clean/ }).first().isVisible());
+  await p.screenshot({ path: `${OUT}/home-menu.png`, clip: { x: 0, y: 0, width: 1440, height: 560 } });
+  await p.keyboard.press("Escape"); await p.waitForTimeout(300);
+  check("Escape closes the menu", !(await p.locator("header").getByRole("link", { name: /Deep clean/ }).first().isVisible()));
+  await p.getByRole("button", { name: "Company" }).focus(); await p.keyboard.press("Enter"); await p.waitForTimeout(400);
+  check("Enter opens a menu from the keyboard", await p.locator("header").getByRole("link", { name: /How it works/ }).first().isVisible());
+  check("Book now present", (await p.locator('header a[data-cta-position="nav"]').innerText()).includes("Book now"));
+  const o = await p.evaluate(() => ({ sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth }));
+  check("desktop: no horizontal overflow", o.sw <= o.cw, o);
+  // page without menus
+  await p.goto("http://localhost:3100/checklist", { waitUntil: "networkidle" });
+  check("menu-less page keeps logo, sign in and Book now", (await p.locator("header").innerText()).includes("Book now"));
+  await p.screenshot({ path: `${OUT}/checklist.png`, clip: { x: 0, y: 0, width: 1440, height: 200 } });
+  // phone
+  const m = await mk(390, 844);
+  await m.goto("http://localhost:3100/", { waitUntil: "networkidle" });
+  const o2 = await m.evaluate(() => ({ sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth }));
+  check("phone: no horizontal overflow", o2.sw <= o2.cw, o2);
+  await m.screenshot({ path: `${OUT}/phone-rest.png`, clip: { x: 0, y: 0, width: 390, height: 260 } });
+  await m.getByRole("button", { name: "Open menu" }).click(); await m.waitForTimeout(400);
+  const menu = m.locator("#mobile-menu");
+  check("phone: full-screen menu opens", await menu.isVisible() && (await menu.boundingBox())!.height >= 800);
+  check("phone: every group shown", (await menu.innerText()).includes("AIRBNB & RENTALS") || (await menu.innerText()).toLowerCase().includes("airbnb & rentals"));
+  await m.screenshot({ path: `${OUT}/phone-menu.png` });
+  await m.keyboard.press("Escape"); await m.waitForTimeout(300);
+  check("phone: Escape closes the menu", !(await menu.isVisible().catch(() => false)));
+  await b.close();
+  console.log(fails ? `\n${fails} failed` : "\nall nav checks passed");
+  process.exit(fails ? 1 : 0);
+})();

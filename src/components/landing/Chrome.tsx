@@ -91,6 +91,7 @@ export function BrandMark({ className }: { className?: string }) {
   );
 }
 
+/** Selestial's menu item: a bordered lavender icon tile, the title, and one line of description. */
 function MenuItemLink({ item, onNavigate }: { item: (typeof MENUS)[number]["items"][number]; onNavigate?: () => void }) {
   const Icon = MENU_ICONS[item.icon] ?? Sparkle;
   const external = item.href.startsWith("http");
@@ -99,47 +100,68 @@ function MenuItemLink({ item, onNavigate }: { item: (typeof MENUS)[number]["item
       href={item.href}
       onClick={onNavigate}
       {...(external ? { target: "_blank", rel: "noopener" } : {})}
-      className="group flex items-start gap-3 rounded-xl p-2.5 transition hover:bg-[#F6F5F9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6810FE]"
+      className={cn("flex items-start gap-3 rounded-xl p-2.5 transition-colors hover:bg-[#F6F5F9] focus-visible:bg-[#F6F5F9]", focusRing)}
     >
-      <span className="grid h-10 w-10 flex-shrink-0 place-items-center rounded-xl bg-[#F3EEFF] text-[#6810FE] transition group-hover:bg-[#6810FE] group-hover:text-white">
-        <Icon className="h-5 w-5" weight="duotone" aria-hidden="true" />
+      <span className="mt-0.5 grid size-9 shrink-0 place-items-center rounded-lg border border-[#6810FE]/20 bg-[#6810FE]/[0.08] text-[#5A0BE6]">
+        <Icon className="size-[18px]" weight="duotone" aria-hidden="true" />
       </span>
       <span className="min-w-0">
-        <span className="flex items-center gap-1 text-[14.5px] font-medium text-ink">
+        <span className="flex items-center gap-1.5 text-sm font-semibold text-ink">
           {item.title}
-          {external ? <ArrowUpRight className="h-3.5 w-3.5 text-ink-muted" aria-hidden="true" /> : null}
+          {external ? <ArrowUpRight className="size-3.5 text-ink-muted" aria-hidden="true" /> : null}
         </span>
-        <span className="block text-[13px] leading-snug text-ink-muted">{item.body}</span>
+        <span className="mt-0.5 block text-[13px] leading-snug text-ink-muted">{item.body}</span>
       </span>
     </a>
   );
 }
 
+const focusRing = "outline-none focus-visible:ring-2 focus-visible:ring-[#6810FE]/60";
+/** Selestial's gradient primary for the header, in Novara purple. */
+const navPrimary =
+  "inline-flex h-10 items-center justify-center rounded-xl border border-[#3809A0]/40 bg-gradient-to-b from-[#8E5BFF] via-[#6810FE] to-[#5A0BE6] px-4 text-sm font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_10px_28px_-12px_rgba(104,16,254,0.85)] transition hover:from-[#9F75FF] hover:via-[#7A2BFF] hover:to-[#5A0BE6]";
+
 /**
- * Site header. `withMenus` adds the dropdown nav. `bookHref` is where "Book
- * now" goes: the ZIP form on try by default, the try site from the main
- * novaracleaning.com home page.
+ * The public site's header, built like Selestial's (selestial.io): a floating bar that turns to frosted
+ * glass once the page scrolls; menus that open on hover with a mouse and on click or Enter everywhere,
+ * each item with an icon and a line of description; a full-screen menu on phones. Escape closes any menu
+ * and nothing moves for people who ask for reduced motion.
+ *
+ * `withMenus` adds the dropdown nav. `bookHref` is where "Book now" goes: the ZIP form on try by default,
+ * the try site from the main novaracleaning.com home page.
  */
 export function SiteHeader({ withMenus = false, bookHref = BOOK_PATH }: { withMenus?: boolean; bookHref?: string }) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [openSection, setOpenSection] = useState<string | null>(MENUS[0].label);
+  // The open desktop menu ("" = none). Controlled so Escape closes it from anywhere, as on Selestial,
+  // not only while keyboard focus is inside the menu.
+  const [openMenu, setOpenMenu] = useState("");
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
-    onScroll();
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpenMenu("");
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    // A page opened part-way down gets the glass at once.
+    const first = window.requestAnimationFrame(onScroll);
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    return () => {
+      window.cancelAnimationFrame(first);
+      window.removeEventListener("scroll", onScroll);
+    };
   }, []);
 
   useEffect(() => {
     if (!mobileOpen) return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMobileOpen(false);
     document.addEventListener("keydown", onKey);
-    document.body.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden";
     return () => {
       document.removeEventListener("keydown", onKey);
-      document.body.style.overflow = "";
+      document.documentElement.style.overflow = "";
     };
   }, [mobileOpen]);
 
@@ -149,123 +171,112 @@ export function SiteHeader({ withMenus = false, bookHref = BOOK_PATH }: { withMe
         Skip to content
       </a>
       <PromoBanner />
-      <header
-        className={cn(
-          gutter,
-          "sticky top-0 z-50 border-b bg-white/90 backdrop-blur-md transition-colors",
-          scrolled || mobileOpen ? "border-line" : "border-transparent",
-        )}
-      >
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4">
-          <Link href="/" aria-label="Novara Cleaning home" onClick={() => setMobileOpen(false)}>
+      <header className="sticky top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4">
+        <div
+          className={cn(
+            "mx-auto flex h-14 max-w-[1200px] items-center justify-between gap-3 rounded-2xl pl-4 pr-2 transition-[background-color,border-color,box-shadow] duration-300 motion-reduce:transition-none sm:pl-5",
+            scrolled || mobileOpen
+              ? "border border-line bg-white/80 shadow-[0_18px_50px_-30px_rgba(33,26,53,0.45)] backdrop-blur-xl"
+              : "border border-transparent",
+          )}
+        >
+          <Link href="/" aria-label="Novara Cleaning home" onClick={() => setMobileOpen(false)} className={cn("flex shrink-0 items-center rounded-md", focusRing)}>
             <BrandMark />
           </Link>
 
           {withMenus ? (
-          <NavigationMenu.Root className="relative hidden lg:block" delayDuration={80}>
-            <NavigationMenu.List className="flex items-center gap-0.5">
-              {MENUS.map((menu) => (
-                <NavigationMenu.Item key={menu.label}>
-                  <NavigationMenu.Trigger className="group inline-flex items-center gap-1 rounded-lg px-3 py-2 text-[14.5px] text-ink-muted transition hover:bg-[#F6F5F9] hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6810FE] data-[state=open]:bg-[#F6F5F9] data-[state=open]:text-ink">
-                    {menu.label}
-                    <CaretDown className="h-4 w-4 transition-transform duration-200 group-data-[state=open]:rotate-180" aria-hidden="true" />
-                  </NavigationMenu.Trigger>
-                  <NavigationMenu.Content className="absolute left-0 top-0 w-[380px] p-2">
-                    <ul className="grid gap-0.5">
-                      {menu.items.map((item) => (
-                        <li key={item.title}>
-                          <NavigationMenu.Link asChild>
-                            <MenuItemLink item={item} />
-                          </NavigationMenu.Link>
-                        </li>
-                      ))}
-                    </ul>
-                  </NavigationMenu.Content>
-                </NavigationMenu.Item>
-              ))}
-            </NavigationMenu.List>
-            <div className="absolute left-0 top-full flex justify-center pt-2">
-              <NavigationMenu.Viewport className="relative h-[var(--radix-navigation-menu-viewport-height)] w-[var(--radix-navigation-menu-viewport-width)] overflow-hidden rounded-2xl border border-line bg-white shadow-[0_24px_50px_-24px_rgba(11,10,17,0.35)] transition-[width,height] duration-200" />
-            </div>
-          </NavigationMenu.Root>
+            <NavigationMenu.Root value={openMenu} onValueChange={setOpenMenu} className="relative hidden lg:block" delayDuration={80} aria-label="Main">
+              <NavigationMenu.List className="flex items-center gap-0.5">
+                {MENUS.map((menu) => (
+                  <NavigationMenu.Item key={menu.label} value={menu.label}>
+                    <NavigationMenu.Trigger className={cn("group flex h-9 items-center gap-1 rounded-full px-3.5 text-sm font-medium text-ink-muted transition-colors hover:text-ink data-[state=open]:bg-[#F6F5F9] data-[state=open]:text-ink", focusRing)}>
+                      {menu.label}
+                      <CaretDown className="size-3.5 transition-transform duration-200 group-data-[state=open]:rotate-180 motion-reduce:transition-none" aria-hidden="true" />
+                    </NavigationMenu.Trigger>
+                    <NavigationMenu.Content className="absolute left-0 top-0 w-[420px] p-2">
+                      <ul className="grid gap-0.5">
+                        {menu.items.map((item) => (
+                          <li key={item.title}>
+                            <NavigationMenu.Link asChild>
+                              <MenuItemLink item={item} />
+                            </NavigationMenu.Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </NavigationMenu.Content>
+                  </NavigationMenu.Item>
+                ))}
+              </NavigationMenu.List>
+              <div className="absolute left-1/2 top-full flex -translate-x-1/2 justify-center pt-3">
+                <NavigationMenu.Viewport className="relative h-[var(--radix-navigation-menu-viewport-height)] w-[var(--radix-navigation-menu-viewport-width)] overflow-hidden rounded-2xl border border-line bg-white/95 shadow-[0_30px_70px_-30px_rgba(33,26,53,0.45),0_0_0_1px_rgba(104,16,254,0.04)] backdrop-blur-xl transition-[width,height] duration-200 motion-reduce:transition-none" />
+              </div>
+            </NavigationMenu.Root>
           ) : null}
 
-          <div className="flex items-center gap-2">
-            <a href={INBOUND_PHONE.tel} className="hidden items-center gap-1.5 px-2 py-1.5 text-[14px] font-medium text-ink xl:inline-flex">
-              <Phone className="h-4 w-4 text-[#6810FE]" weight="duotone" aria-hidden="true" />
+          <div className="flex items-center gap-1.5">
+            <a href={INBOUND_PHONE.tel} className={cn("hidden h-10 items-center gap-1.5 rounded-xl px-3 text-sm font-medium text-ink xl:inline-flex", focusRing)}>
+              <Phone className="size-4 text-[#6810FE]" weight="duotone" aria-hidden="true" />
               {INBOUND_PHONE.display}
             </a>
-            <Link href="/auth" className="hidden px-2 py-1.5 text-[14px] text-ink-muted hover:text-ink sm:inline">
+            <Link href="/auth" className={cn("hidden h-10 items-center rounded-xl px-3.5 text-sm font-medium text-ink-muted transition-colors hover:text-ink sm:inline-flex", focusRing)}>
               {NAV.signIn}
             </Link>
-            <a href={bookHref} className={cn(btnPrimary, "hidden h-10 px-4 text-[14px] sm:inline-flex")}>
+            <a href={bookHref} data-cta-position="nav" className={cn(navPrimary, "hidden sm:inline-flex", focusRing)}>
               Book now
             </a>
             {withMenus ? (
-            <button
-              type="button"
-              className="grid h-10 w-10 place-items-center rounded-lg border border-line text-ink lg:hidden"
-              aria-expanded={mobileOpen}
-              aria-controls="mobile-menu"
-              aria-label={mobileOpen ? "Close menu" : "Open menu"}
-              onClick={() => setMobileOpen((v) => !v)}
-            >
-              {mobileOpen ? <X className="h-5 w-5" /> : <List className="h-5 w-5" />}
-            </button>
+              <button
+                type="button"
+                className={cn("flex size-10 items-center justify-center rounded-xl text-ink hover:bg-[#F6F5F9] lg:hidden", focusRing)}
+                aria-expanded={mobileOpen}
+                aria-controls="mobile-menu"
+                aria-label={mobileOpen ? "Close menu" : "Open menu"}
+                onClick={() => setMobileOpen((v) => !v)}
+              >
+                {mobileOpen ? <X className="size-5" /> : <List className="size-5" />}
+              </button>
             ) : (
-              <a href={INBOUND_PHONE.tel} aria-label={`Call ${INBOUND_PHONE.display}`} className="grid h-10 w-10 place-items-center rounded-lg border border-line text-[#6810FE] sm:hidden">
-                <Phone className="h-5 w-5" weight="duotone" aria-hidden="true" />
+              <a href={INBOUND_PHONE.tel} aria-label={`Call ${INBOUND_PHONE.display}`} className={cn("flex size-10 items-center justify-center rounded-xl text-[#6810FE] hover:bg-[#F6F5F9] sm:hidden", focusRing)}>
+                <Phone className="size-5" weight="duotone" aria-hidden="true" />
               </a>
             )}
           </div>
         </div>
+      </header>
 
-        {withMenus && mobileOpen ? (
-          <nav id="mobile-menu" aria-label="Main" className="mx-auto max-h-[calc(100dvh-7rem)] max-w-6xl overflow-y-auto border-t border-line pb-6 lg:hidden">
-            <ul className="divide-y divide-line">
-              {MENUS.map((menu) => {
-                const open = openSection === menu.label;
-                return (
-                  <li key={menu.label}>
-                    <button
-                      type="button"
-                      aria-expanded={open}
-                      onClick={() => setOpenSection(open ? null : menu.label)}
-                      className="flex w-full items-center justify-between py-4 text-left text-[16px] font-medium text-ink"
-                    >
-                      {menu.label}
-                      <CaretDown className={cn("h-5 w-5 text-ink-muted transition-transform", open && "rotate-180")} aria-hidden="true" />
-                    </button>
-                    {open ? (
-                      <ul className="grid gap-0.5 pb-3">
-                        {menu.items.map((item) => (
-                          <li key={item.title}>
-                            <MenuItemLink item={item} onNavigate={() => setMobileOpen(false)} />
-                          </li>
-                        ))}
-                      </ul>
-                    ) : null}
-                  </li>
-                );
-              })}
-            </ul>
-            <div className="mt-4 grid gap-2">
-              <a href={bookHref} className={cn(btnPrimary, "w-full")}>
+      {withMenus && mobileOpen ? (
+        // Selestial's phone menu: full screen, every group open, the primary action at the end.
+        <div id="mobile-menu" className="fixed inset-0 z-40 overflow-y-auto bg-white/[0.97] px-4 pb-10 pt-24 backdrop-blur-xl lg:hidden">
+          <nav aria-label="Menu" className="mx-auto grid max-w-md gap-7">
+            {MENUS.map((menu) => (
+              <div key={menu.label}>
+                <p className="mb-1.5 px-2.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#5A0BE6]">{menu.label}</p>
+                <ul className="grid gap-0.5">
+                  {menu.items.map((item) => (
+                    <li key={item.title}>
+                      <MenuItemLink item={item} onNavigate={() => setMobileOpen(false)} />
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+            <div className="grid gap-2">
+              <a href={bookHref} onClick={() => setMobileOpen(false)} className={cn(navPrimary, "h-12 w-full text-[15px]", focusRing)}>
                 Book now
               </a>
               <div className="grid grid-cols-2 gap-2">
-                <a href={INBOUND_PHONE.tel} className={cn(btnOutline, "w-full")}>
-                  <Phone className="h-4 w-4 text-[#6810FE]" weight="duotone" aria-hidden="true" />
+                <a href={INBOUND_PHONE.tel} className={cn("flex h-12 items-center justify-center gap-1.5 rounded-xl border border-line bg-white text-[15px] font-medium text-ink", focusRing)}>
+                  <Phone className="size-4 text-[#6810FE]" weight="duotone" aria-hidden="true" />
                   Call
                 </a>
-                <Link href="/auth" className={cn(btnOutline, "w-full")} onClick={() => setMobileOpen(false)}>
+                <Link href="/auth" onClick={() => setMobileOpen(false)} className={cn("flex h-12 items-center justify-center rounded-xl border border-line bg-white text-[15px] font-medium text-ink", focusRing)}>
                   {NAV.signIn}
                 </Link>
               </div>
             </div>
           </nav>
-        ) : null}
-      </header>
+        </div>
+      ) : null}
     </>
   );
 }
